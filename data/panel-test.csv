@@ -1,0 +1,5 @@
+id,section,row,column,installationYear,material,tracking
+1,Main,2,2,2020,CIGS,true
+2,Upper Hill,50,20,2019,CADMIUM_TELLURIDE,false
+3,Lower Hill,1,10,2022,AMORPHOUS_SILICON,true
+4,Main,5,5,2023,MONOCRYSTALLINE_SILICON,true

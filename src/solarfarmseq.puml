@@ -1,0 +1,23 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+@startuml
+actor User
+participant View
+participant Controller
+participant PanelService
+participant PanelRepository
+
+User -> Controller : run()
+Controller -> View : selectMenuOption()
+User -> View : choose Add Panel
+Controller -> View : makePanel()
+View -> User : prompts for section, row, column, year, material, tracking
+User -> View : inputs values
+View -> Controller : returns Panel
+Controller -> PanelService : add(Panel)
+PanelService -> PanelRepository : add(Panel)
+PanelRepository -> PanelService : returns Panel
+PanelService -> Controller : returns PanelResult
+Controller -> View : displayMessage("Panel Added Successfully") or displayErrors()
+@enduml

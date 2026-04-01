@@ -1,0 +1,112 @@
+@startuml
+class Panel {
+    - int id
+    - String section
+    - int row
+    - int column
+    - int installationYear
+    - Material material
+    - boolean tracking
+    + getters/setters
+}
+
+enum Material {
+    MULTICRYSTALLINE_SILICON
+    MONOCRYSTALLINE_SILICON
+    AMORPHOUS_SILICON
+    CADMIUM_TELLURIDE
+    CIGS
+}
+
+class DataException{
++ DataException(String message, Throwable cause)
+}
+
+interface PanelRepository {
+    + List<Panel> findAll()
+    + List<Panel> findBySection(String section)
+    + Panel add(Panel panel)
+    + boolean update(Panel panel)
+    + boolean deleteById(int id)
+}
+
+class PanelFileRepository implements PanelRepository {
+    - String filePath
+    - static String HEADER
+    - static String DELIMITER
+    - static String DELIMITER_REPLACEMENT
+
+    + PanelFileRepository(String filePath)
+    + List<Panel> findAll()
+    + List<Panel> findBySection(String section)
+    + Panel add(Panel panel)
+    + boolean update(Panel panel)
+    + boolean deleteById(int id)
+
+    - int getNextId(List<Panel> panels)
+    - void writeAll(List<Panel> panels)
+    - String serialize(Panel panel)
+    - Panel deserialize(String line)
+    - String clean(String value)
+    - String restore(String value)
+}
+
+class PanelService {
+    - PanelRepository repository
+    + PanelService(PanelRepository repository)
+    + List<String> findAllSections()
+    + List<Panel> findBySection(String section)
+    + PanelResult add(Panel panel)
+    + PanelResult update(Panel panel)
+    + boolean deleteById(int id)
+    - PanelResult validate(Panel panel)
+
+}
+
+class PanelResult {
+    - List<String> messages
+    - Panel panel
+    + boolean isSuccess()
+    + List<String> getMessages()
+    + void addMessage(String message)
+    + Panel getPanel()
+    + void setPanel(Panel panel)
+}
+
+class Controller {
+    - PanelService service
+        - View view
+        + Controller(PanelService service, View view)
+        + run()
+        - viewBySection()
+        - addPanel()
+        - updatePanel()
+        - deletePanel()
+}
+
+class View {
+    - Scanner console
+    + displayHeader()
+    + selectMenuOption() : int
+    + displayMessage(String message)
+    + displayPanels(List<Panel> panels)
+    + displayErrors(List<String> errors)
+    + chooseSection(List<String> sections) : String
+    + promptId() : int
+    + makePanel() : Panel
+    + editPanel(Panel panelToUpdate) : Panel
+    - chooseMaterial() : Material
+}
+
+Controller ..> View : uses
+Controller ..> PanelService : uses
+Controller ..> PanelResult : uses
+PanelService ..> PanelRepository : uses
+PanelService ..> PanelResult : returns
+PanelFileRepository ..|> PanelRepository
+PanelResult *-- Panel
+Panel ..> Material : uses
+PanelRepository ..> DataException : throws
+PanelFileRepository ..> DataException : throws
+PanelService ..> DataException : throws
+@enduml

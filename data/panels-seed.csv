@@ -1,0 +1,6 @@
+id,section,row,column,installationYear,material,tracking
+1,Main,2,52,2021,MONOCRYSTALLINE_SILICON,false
+3,Upper Hill,2,5,2020,MULTICRYSTALLINE_SILICON,false
+5,Lower Hill,55,48,2026,CIGS,false
+6,Test,55,24,2026,MULTICRYSTALLINE_SILICON,false
+7,Test,2,5,2022,MONOCRYSTALLINE_SILICON,false
